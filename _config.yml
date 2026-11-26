@@ -3,11 +3,11 @@
 # -----------------------------------------------------------------------------
 
 title: blank # the website title (if blank, full name will be used instead)
-first_name: Leo
+first_name: LN-Fatea
 middle_name:
-last_name: Gao
+last_name:
 contact_note: >
-  Always happy to connect - email is usually the best way to reach me.
+  Find me on GitHub as LN-Fatea.
 description: > # the ">" symbol means to ignore newlines until "footer_text:"
   A simple, whitespace theme for academics. Based on [*folio](https://github.com/bogoli/-folio) design.
 footer_text: >
