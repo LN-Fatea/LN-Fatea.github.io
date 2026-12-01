@@ -4,3 +4,23 @@
 
 .workspace article,.workspace .bio,form,output:not(:empty){background:#151311e8;padding:1rem clamp(1rem,2vw,2rem);border-radius:3px}
 .workspace .bio{max-width:32rem}.workspace .path{display:inline-block;background:#151311da;padding:.15rem .6rem}
+
+/* Seat the portrait and introduction on the same ink surface. */
+.workspace .profile {
+  width:fit-content;
+  max-width:100%;
+  grid-template-columns:clamp(7rem,17vw,14rem) minmax(0,1fr);
+  gap:clamp(1rem,3vw,3rem);
+  padding:clamp(1rem,2.5vw,2rem);
+  background:linear-gradient(110deg,#191610f5,#191610df);
+  border-inline-start:2px solid #b79b64;
+  isolation:isolate;
+}
+.profile img {
+  filter:grayscale(1) invert(1) contrast(1.7) sepia(.55);
+  mix-blend-mode:screen;
+}
+.workspace .profile .bio {background:transparent;padding:0}
+@media(max-width:600px) {
+  .workspace .profile {width:100%;grid-template-columns:30% minmax(0,1fr)}
+}
