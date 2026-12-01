@@ -17,18 +17,44 @@ const directories = sections.filter(name => name !== 'profile');
 const files = { '/profile.txt': '/profile/', ...Object.fromEntries(entries.map(e => [e.url.slice(0,-1) + '.md', e.url])) };
 ---
 <!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width"/><title>{title} · {profile.name}</title></head>
-<body><a class="skip" href="#content">Skip to content</a><header><b>{profile.name}</b><nav aria-label="Sections">{sections.map(s=><a href={'/'+s+'/'} aria-current={s===section?'location':undefined}>{titles[s]}</a>)}</nav></header>
-<main class="workspace" id="content"><div class="path">~/{path}</div>
-{section==='profile' ? <div class="profile"><img src="/terminal-ascii.png" width="1024" height="1560" alt="ASCII portrait of a cloaked figure holding a blade"/><div class="bio"><h1>{profile.introduction}</h1><dl><dt>Handle</dt><dd>{profile.name}</dd><dt>Role</dt><dd>{profile.role}</dd>{profile.interests && <><dt>Interests</dt><dd>{profile.interests}</dd></>}</dl></div></div> :
-<article>{item && <a href={'/'+section+'/'}>‹ {titles[section]}</a>}{item?.frontmatter.draft && <p class="path">Template preview</p>}<h1>{title}</h1>{Content ? <div class="prose"><Content/></div> : sectionEntries.length === 0 ? <p>{section === 'blog' ? 'No posts published yet.' : 'No projects published yet.'}</p> : <ul>{sectionEntries.map(e=><li><a href={e.url}>{e.frontmatter.title}</a><p>{e.frontmatter.summary}</p>{e.frontmatter.draft && <small>Template preview</small>}</li>)}</ul>}</article>}
-<form id="terminal" hidden data-cwd={cwd} data-directories={JSON.stringify(directories)} data-files={JSON.stringify(files)}><label for="command">guest:{cwd}$</label><input id="command" name="command" autocomplete="off" spellcheck="false" enterkeyhint="go" placeholder="Type help, then press Enter" aria-label="Terminal command"/></form><output role="status"></output></main>
+<body class={section==='profile'?'profile-page':'reading-page'}><a class="skip" href="#content">Skip to content</a><header><b>{profile.name}</b><nav aria-label="Sections">{sections.map(s=><a href={'/'+s+'/'} aria-current={s===section?'location':undefined}>{titles[s]}</a>)}</nav><button class="terminal-toggle" id="open-terminal" type="button" hidden aria-haspopup="dialog">&gt;_ <span>Terminal</span></button></header>
+<main class="workspace" id="content"><section class="page-content" aria-label={title}>
+{section==='profile' ? <div class="profile"><div class="portrait portrait-poster"><a class="portrait-view" href="/portrait-full-ascii.svg" target="_blank" rel="noopener" aria-label="View the full-size ASCII artwork (opens in a new tab)"><img src="/portrait-full-ascii.svg" width="1120" height="2240" alt="Full-figure ASCII artwork of a swordsman viewed from behind, with a long sword and ink-like shadows"/><span class="portrait-caption">View artwork <span aria-hidden="true">＋</span></span></a></div><div class="bio"><p class="eyebrow">~/profile.txt</p><h1 class="water-text">{profile.introduction}</h1><dl><dt>Handle</dt><dd>{profile.name}</dd><dt>Role</dt><dd>{profile.role}</dd>{profile.interests && <><dt>Interests</dt><dd>{profile.interests}</dd></>}</dl></div></div> :
+<article>{item && <a href={'/'+section+'/'}>‹ {titles[section]}</a>}{item?.frontmatter.draft && <p class="path">Template preview</p>}<h1 class="water-text">{title}</h1>{Content ? <div class="prose"><Content/></div> : sectionEntries.length === 0 ? <p>{section === 'blog' ? 'No posts published yet.' : 'No projects published yet.'}</p> : <ul>{sectionEntries.map(e=><li><a href={e.url}>{e.frontmatter.title}</a><p>{e.frontmatter.summary}</p>{e.frontmatter.draft && <small>Template preview</small>}</li>)}</ul>}</article>}
+</section></main><dialog id="terminal-dialog" aria-labelledby="terminal-title"><div class="pane-bar"><span id="terminal-title">Terminal <span class="path">~/{path}</span></span><button id="close-terminal" type="button" aria-label="Close terminal">Close <kbd>Esc</kbd></button></div><p class="terminal-intro">Explore with <code>ls</code>, <code>cd</code>, and <code>cat</code>. Type <code>help</code> for commands.</p><div class="transcript" role="log" aria-label="Command history"></div><form id="terminal" hidden data-cwd={cwd} data-directories={JSON.stringify(directories)} data-files={JSON.stringify(files)}><label for="command">guest:{cwd}$</label><input id="command" name="command" autocomplete="off" spellcheck="false" enterkeyhint="go" placeholder="Type a command…" aria-describedby="terminal-hints" aria-label="Terminal command"/></form><div class="terminal-hints" id="terminal-hints" hidden><span><kbd>Enter</kbd> execute</span><span><kbd>↑ ↓</kbd> history</span><button type="button" id="show-help">help <span aria-hidden="true">?</span></button></div></dialog>
 <script>
 const form=document.querySelector('form')!;
 const input=form.querySelector('input')!;
-const status=document.querySelector('output')!;
+const log=document.querySelector('.transcript')!;
 const links=Array.from(document.querySelectorAll<HTMLAnchorElement>('nav a'));
 const routes=new Map(links.map(a=>[a.textContent.trim().toLowerCase(),a.pathname]));
+const dialog=document.querySelector<HTMLDialogElement>('#terminal-dialog')!;
+const opener=document.querySelector<HTMLButtonElement>('#open-terminal')!;
+opener.hidden=false;
+dialog.addEventListener('close',()=>opener.focus());
+opener.addEventListener('click',()=>{dialog.showModal();input.focus();});
+document.querySelector('#close-terminal')!.addEventListener('click',()=>dialog.close());
+dialog.addEventListener('click',event=>{
+ const box=dialog.getBoundingClientRect();
+ if(event.target===dialog && (event.clientX<box.left || event.clientX>box.right || event.clientY<box.top || event.clientY>box.bottom))dialog.close();
+});
 form.hidden=false;
+document.querySelector<HTMLElement>('.terminal-hints')!.hidden=false;
+const history:string[]=[];
+let historyIndex=0;
+let pendingInput='';
+input.addEventListener('keydown',event=>{
+  if(event.key!=='ArrowUp' && event.key!=='ArrowDown')return;
+  if(!history.length)return;
+  event.preventDefault();
+  if(historyIndex===history.length)pendingInput=input.value;
+  historyIndex=Math.max(0,Math.min(history.length,historyIndex+(event.key==='ArrowUp'?-1:1)));
+  input.value=historyIndex===history.length?pendingInput:history[historyIndex];
+  input.setSelectionRange(input.value.length,input.value.length);
+});
+document.querySelector('#show-help')!.addEventListener('click',()=>{
+ input.value='help';form.requestSubmit();input.focus();
+});
 try {
   if (!sessionStorage.getItem('portfolio:section') && location.pathname === '/profile/') document.body.classList.add('opening');
   sessionStorage.setItem('portfolio:section',location.pathname);
@@ -75,8 +101,20 @@ form.addEventListener('submit',event=>{
   event.preventDefault();
   const line=input.value.trim();
   if(!line)return;
+  if(history.at(-1)!==line)history.push(line);
+  if(history.length>50)history.shift();
+  historyIndex=history.length;pendingInput='';
   input.value='';
-  status.textContent=validateAndRun(line);
-  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)status.animate([{opacity:.45},{opacity:1}],{duration:140});
+  const result=validateAndRun(line);
+  if(line==='clear'){log.replaceChildren();return;}
+  const entry=document.createElement('div');
+  const echo=document.createElement('code');
+  echo.textContent='guest:'+cwd+'$ '+line;
+  const response=document.createElement('pre');
+  response.textContent=result;
+  entry.append(echo,response);
+  log.append(entry);
+  if(log.children.length>50)log.firstElementChild?.remove();
+  log.scrollTop=log.scrollHeight;
 });
 </script></body></html>
