@@ -105,3 +105,8 @@ html:has(dialog[open]){overflow:hidden}
 /* Static portrait presentation; the brand always returns to the landing page. */
 header .brand{font:500 1.25rem 'Space Grotesk',sans-serif;letter-spacing:-.03em;color:var(--text);text-decoration:none}
 .portrait-view:hover{transform:none;border-color:#e4d6b3}
+
+/* Dense ASCII retains the source composition without browser font variation. */
+.portrait-view{background:#ddd2b8;border-color:#ddd2b8;padding:8px;width:min(100%,320px)}
+.portrait-view:hover{border-color:#ddd2b8}
+@media(max-width:600px){.portrait-view{width:min(62vw,220px)}}
