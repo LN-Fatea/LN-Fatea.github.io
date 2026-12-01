@@ -10,6 +10,7 @@ const section=path.split('/')[0];
 const item=entries.find(e=>e.url==='/'+path+'/');
 const titles: Record<string,string>={profile:'Profile',projects:'Projects',blog:'Blog'};
 const title=item?.frontmatter.title ?? titles[section];
+const sectionEntries=entries.filter(entry => entry.section === section);
 const Content=item?.Content;
 const cwd = section === 'profile' ? '/' : '/' + section;
 const directories = sections.filter(name => name !== 'profile');
@@ -19,7 +20,7 @@ const files = { '/profile.txt': '/profile/', ...Object.fromEntries(entries.map(e
 <body><a class="skip" href="#content">Skip to content</a><header><b>{profile.name}</b><nav aria-label="Sections">{sections.map(s=><a href={'/'+s+'/'} aria-current={s===section?'location':undefined}>{titles[s]}</a>)}</nav></header>
 <main class="workspace" id="content"><div class="path">~/{path}</div>
 {section==='profile' ? <div class="profile"><img src="/terminal-ascii.png" width="1024" height="1560" alt="ASCII portrait of a cloaked figure holding a blade"/><div class="bio"><h1>{profile.introduction}</h1><dl><dt>Handle</dt><dd>{profile.name}</dd><dt>Role</dt><dd>{profile.role}</dd>{profile.interests && <><dt>Interests</dt><dd>{profile.interests}</dd></>}</dl></div></div> :
-<article>{item && <a href={'/'+section+'/'}>‹ {titles[section]}</a>}{item?.frontmatter.draft && <p class="path">Template preview</p>}<h1>{title}</h1>{Content ? <div class="prose"><Content/></div> : <ul>{entries.filter(e=>e.section===section).map(e=><li><a href={e.url}>{e.frontmatter.title}</a><p>{e.frontmatter.summary}</p>{e.frontmatter.draft && <small>Template preview</small>}</li>)}</ul>}</article>}
+<article>{item && <a href={'/'+section+'/'}>‹ {titles[section]}</a>}{item?.frontmatter.draft && <p class="path">Template preview</p>}<h1>{title}</h1>{Content ? <div class="prose"><Content/></div> : sectionEntries.length === 0 ? <p>{section === 'blog' ? 'No posts published yet.' : 'No projects published yet.'}</p> : <ul>{sectionEntries.map(e=><li><a href={e.url}>{e.frontmatter.title}</a><p>{e.frontmatter.summary}</p>{e.frontmatter.draft && <small>Template preview</small>}</li>)}</ul>}</article>}
 <form id="terminal" hidden data-cwd={cwd} data-directories={JSON.stringify(directories)} data-files={JSON.stringify(files)}><label for="command">guest:{cwd}$</label><input id="command" name="command" autocomplete="off" spellcheck="false" placeholder="Type help" aria-label="Terminal command"/><button>Run ↵</button></form><output role="status"></output></main>
 <script>
 const form=document.querySelector('form')!;

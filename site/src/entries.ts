@@ -5,4 +5,4 @@ export const entries = Object.entries(modules).filter(([, item]) => !item.frontm
   const slug = file.replace(/\.md$/, '');
   return { ...item, section, slug, url: '/' + section + '/' + slug + '/' };
 });
-export const sections = ['profile', 'projects', 'blog'].filter(key => key === 'profile' || entries.some(e => e.section === key));
+export const sections = ['profile', 'projects', 'blog'];
