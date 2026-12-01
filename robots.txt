@@ -1,4 +1,0 @@
-User-agent: *
-Disallow:
-
-Sitemap: https://LN-Fatea.github.io/sitemap.xml
