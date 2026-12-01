@@ -101,3 +101,7 @@ html:has(dialog[open]){overflow:hidden}
 @media(hover:hover){.portrait-view:hover{border-color:#fff0cd}.portrait-view:hover .portrait-caption{color:#000}.portrait-poster:hover img{transform:none}}
 @media(prefers-reduced-motion:no-preference){.portrait-view{transition:transform .25s ease,border-color .25s ease}.portrait-view:hover{transform:translateY(-3px)}}
 @media(max-width:600px){.page-content>.profile{grid-template-columns:1fr;gap:2rem;padding:1.5rem 0 2.5rem}.profile-page .portrait-poster{justify-items:start}.portrait-view{width:180px}.profile-page .bio{width:100%}.profile-page .bio dl{grid-template-columns:auto 1fr;gap:.65rem 1.5rem}.profile-page .bio dd+dt{margin:0}.profile-page h1{font-size:2.7rem}}
+
+/* Static portrait presentation; the brand always returns to the landing page. */
+header .brand{font:500 1.25rem 'Space Grotesk',sans-serif;letter-spacing:-.03em;color:var(--text);text-decoration:none}
+.portrait-view:hover{transform:none;border-color:#e4d6b3}

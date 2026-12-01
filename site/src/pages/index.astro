@@ -1,8 +1,6 @@
 ---
 import '../style.css';
 import {profile} from '../profile';
-import {sections,entries} from '../entries';
-const valid = [...sections.map(s=>'/'+s+'/'), ...entries.map(e=>e.url)];
 ---
-<!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width"/><title>{profile.name} · Personal portfolio</title><script is:inline define:vars={{valid}}>try { const last = sessionStorage.getItem('portfolio:section'); if(valid.includes(last)) location.replace(last); } catch {}</script></head>
+<!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width"/><title>{profile.name} · Personal portfolio</title></head>
 <body class="arrival"><header><b>{profile.name}</b><span>~/portfolio</span></header><main class="landing"><div><span class="prompt">guest ~ $</span><h1>{profile.name}<i>_</i></h1><a class="enter" href="/profile/">Explore portfolio</a></div></main></body></html>

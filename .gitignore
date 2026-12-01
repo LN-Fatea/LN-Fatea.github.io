@@ -11,3 +11,8 @@ assets/libs/
 node_modules/
 vendor
 .idea
+# Local planning and measurement artifacts must not be published.
+/local-only/
+/plans/
+/benchmarks/
+/docs/*PLAN*.md
