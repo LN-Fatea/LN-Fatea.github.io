@@ -1,0 +1,1 @@
+{"name":"ln-fatea-terminal","private":true,"type":"module","scripts":{"dev":"astro dev","build":"astro build","preview":"astro preview","review":"astro build --mode review --outDir review-dist","serve:review":"astro preview --outDir review-dist"},"dependencies":{"astro":"^7.4.13"}}
