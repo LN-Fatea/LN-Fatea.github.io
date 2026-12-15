@@ -1,0 +1,71 @@
+/* Transmission and typesetting */
+.ascii { --art:url('/terminal-ascii.png') }
+.ascii :is(.near-left,.near-right),.plates {display:none}
+::selection {background:#e4bd7a;color:#171612}
+.enter {position:relative}
+.enter::after {
+  content:'';position:absolute;inset:-5px;border-inline:2px solid var(--gold);
+  pointer-events:none;opacity:0
+}
+.enter:is(:hover,:focus-visible)::after {opacity:1}
+.bands,.density {
+  position:absolute;white-space:pre;pointer-events:none;overflow:hidden;
+  font:8px/9px monospace;color:#f0d5a0;background:#191912;
+}
+.bands {inset:0;overflow:visible;display:grid;grid-template-rows:repeat(12,1fr);background:transparent}
+.bands div {overflow:hidden;background:transparent;animation:print-band .25s ease-out forwards}
+.bands div:nth-child(3n) {color:#a8d9ca;--shift:-12px}
+.density {
+  width:128px;height:128px;margin:-64px;color:#ffe3a6;background:#151410aa;
+  mask-image:radial-gradient(closest-side,transparent 38%,black 66%,transparent);
+}
+@keyframes print-band {
+  40% {transform:translateX(var(--shift,8px));color:#fff2d1}
+  to {opacity:0;clip-path:inset(0 0 100% 0);transform:none}
+}
+@media(prefers-reduced-motion:no-preference) {
+  .profile-page {overflow-x:clip}
+  .plates {display:block;animation:register .62s .19s both}
+  .arrival .plates {animation-delay:.31s}
+  .plates use:first-child {animation:separate .8s steps(5) both}
+  .plates use:nth-child(2) {animation:separate .8s steps(5) both;--offset:-11px}
+  .from-home .plates {transform-origin:48% 46%;animation:lock .54s both}
+  .arrival .engraving::before {
+    content:'';position:absolute;inset:0;background:#ffd9a1;animation:expose .27s .55s steps(3) both;
+  }
+  @keyframes expose {from,to{opacity:0} 40%{opacity:.095}}
+  @keyframes register {from,to{opacity:0} 45%{opacity:.86}}
+  @keyframes lock {from{opacity:0;transform:scale(1.09)} 40%{opacity:1;transform:none} to{opacity:0;transform:scale(.74,.32)}}
+  @keyframes separate {from, to{transform:none} 45%{transform:translateX(var(--offset,9px))}}
+  .enter::after {transform:scaleX(.86);transition:transform .25s,opacity .2s}
+  .enter:is(:hover,:focus-visible)::after {transform:scaleX(1.04)}
+  .enter:active {transform:scale(.97)}
+  .transcript code {display:inline-block;animation:uncover .18s steps(8)}
+}
+
+/* Index pages keep their reading surface free of scenery. */
+.folio {display:flex;align-items:center;gap:1rem;color:var(--muted);font-size:.85rem}
+.rule {flex:1;height:1px;background:var(--line)}
+[data-section=projects] .folio {color:#a8d9ca}
+[data-section=projects] .rule {
+  height:9px;border-bottom:1px solid #739b91;
+  background:repeating-linear-gradient(90deg,#739b91 0 1px,transparent 1px 18px)
+}
+[data-section=projects] article>ul>li {padding-left:1.5rem;position:relative}
+[data-section=projects] article>ul>li::before {
+  content:'+';position:absolute;top:-.8em;left:0;color:#a8d9ca;background:var(--ink)
+}
+[data-section=blog] :is(article>h1,.entry-title) {font-family:Georgia,serif;font-weight:normal}
+[data-section=blog] article {max-width:52rem}
+[data-section=blog] .rule {height:5px;border-block:1px solid var(--line);background:none}
+.entry-title {position:relative;overflow-wrap:anywhere;max-width:100%}
+@media(prefers-reduced-motion:no-preference) {
+  .entry-title::after {content:'';position:absolute;inset:0;background:var(--gold);transform:scaleX(0);transform-origin:left}
+  [data-section=projects] .entry-title:is(:hover,:focus-visible)::after {animation:redact .36s ease-out}
+  @keyframes redact {0%{transform:scaleX(0)} 49%{transform:scaleX(1);transform-origin:left} 50%{transform-origin:right} to{transform:scaleX(0);transform-origin:right}}
+  [data-section=blog] .entry-title::after {top:auto;height:2px;transition:transform .36s ease-out}
+  [data-section=blog] .entry-title:is(:hover,:focus-visible)::after {transform:scaleX(1)}
+  article li .entry-title:hover {text-decoration:none;transform:none}
+  .folio .rule {transform-origin:left;animation:measure .48s .12s backwards}
+  @keyframes measure {from{transform:scaleX(0)}}
+}

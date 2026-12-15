@@ -16,3 +16,13 @@ vendor
 /plans/
 /benchmarks/
 /docs/*PLAN*.md
+
+# Local review material
+/AGENTS.md
+/local-notes/
+/ui-snapshots/
+/lighthouse_results/
+/readme_preview/
+/site/src/content/*/example.md
+/site/public/portrait-dense-ascii.svg
+/site/public/portrait-engraving.svg

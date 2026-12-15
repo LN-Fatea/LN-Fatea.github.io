@@ -1,6 +1,26 @@
 ---
 import '../style.css';
+import SiteHead from '../SiteHead.astro';
+import Scene from '../Scene.astro';
 import {profile} from '../profile';
 ---
-<!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width"/><title>{profile.name} · Personal portfolio</title></head>
-<body class="arrival"><header><b>{profile.name}</b><span>~/portfolio</span></header><main class="landing"><div><span class="prompt">guest ~ $</span><h1>{profile.name}<i>_</i></h1><a class="enter" href="/profile/">Explore portfolio</a></div></main></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width"/>
+  <SiteHead title={profile.name+" · Personal portfolio"} description="Explore LN-Fatea’s engineering portfolio, projects and writing through an illustrated terminal."/>
+</head>
+<body class="arrival">
+  <Scene />
+  <header><b>{profile.name}</b><span>~/portfolio</span></header>
+  <main class="landing">
+    <div>
+      <span class="prompt">guest ~ $</span>
+      <h1><span class="identity">{profile.name}</span><i aria-hidden="true">_</i></h1>
+      <a class="enter" href="/profile/">Explore portfolio</a>
+    </div>
+  </main>
+  <script>import '../motion';</script>
+</body>
+</html>

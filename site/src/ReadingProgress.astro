@@ -1,0 +1,17 @@
+<progress class="reading-progress" max="100" value="0" aria-label="Reading progress" hidden></progress>
+<script>
+  const bar = document.querySelector<HTMLProgressElement>('.reading-progress');
+  if (bar) {
+    const root = document.documentElement;
+    function update() {
+      const distance = root.scrollHeight - root.clientHeight;
+      bar!.hidden = distance <= 0;
+      bar!.value = distance > 0 ? Math.round(100 * window.scrollY / distance) : 100;
+    }
+    new ResizeObserver(update).observe(document.body);
+    window.addEventListener('scroll', update, {passive:true});
+    window.addEventListener('resize', update);
+    window.addEventListener('pageshow', update);
+    update();
+  }
+</script>

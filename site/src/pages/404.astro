@@ -1,4 +1,30 @@
 ---
 import '../style.css';
+import SiteHead from '../SiteHead.astro';
+import {profile} from '../profile';
 ---
-<!doctype html><html lang="en"><head><meta name="viewport" content="width=device-width"/><title>Page not found · LN-Fatea</title></head><body><main class="workspace"><p>404</p><h1>Page not found</h1><a href="/profile/">Return to profile</a></main></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width"/>
+  <SiteHead title={'Page not found · '+profile.name} description="This page could not be found." hidden/>
+</head>
+<body class="missing">
+  <header><a class="brand" href="/">{profile.name}</a><span>~/404</span></header>
+  <main>
+    <p class="prompt">guest ~ $ cd …</p>
+    <h1>404<span aria-hidden="true">_</span></h1>
+    <p>Page not found. This address may have changed.</p>
+    <a class="enter" href="/">Return home</a>
+    <a href="/profile/">Profile →</a>
+  </main>
+</body>
+</html>
+<style>
+  .missing {background:linear-gradient(90deg,#100e0df7,#100e0db0 60%,#100e0d55),url('/terminal-space.webp') center/cover}
+  main {padding:clamp(1.5rem,7vw,7rem);min-height:calc(100svh - 5.5rem);display:flex;flex-wrap:wrap;align-content:center;align-items:center;gap:1.5rem}
+  p,h1 {width:100%;margin:0}
+  h1 {font-size:clamp(5rem,15vw,11rem);line-height:1}
+  h1 span {color:var(--gold)}
+</style>

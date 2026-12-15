@@ -1,0 +1,14 @@
+---
+import type { Entry } from './entries';
+interface Props { entry: Entry }
+const { frontmatter: data, minutes, section } = Astro.props.entry;
+const repo = section === 'projects' && data.repository && /^https:\/\//i.test(data.repository)
+  && URL.canParse(data.repository) ? data.repository : undefined;
+---
+<div class="entry-meta">
+  {minutes && <span class="duration">{minutes} min read</span>}
+  {section === 'projects' && data.status && <span class="status">{data.status}</span>}
+  {section === 'projects' && data.tags?.map(tag => <span class="tech">{tag}</span>)}
+  {data.draft && <span class="draft">Template preview</span>}
+  {repo && <a class="repo" href={repo} aria-label={'Repository for ' + data.title}>Repository <span aria-hidden="true">↗</span></a>}
+</div>

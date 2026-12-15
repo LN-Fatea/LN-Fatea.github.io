@@ -3,3 +3,5 @@ dist/
 .astro/
 
 review-dist/
+/public/portrait-full-ascii.svg
+/public/terminal-space.jpg
